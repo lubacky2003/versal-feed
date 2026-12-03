@@ -1,0 +1,324 @@
+# =====================================================================
+#  versal.media - новини України, регіонів, спорту (біатлон), шоу-бізнесу
+#  Один спільний фід: однакова новина з різних сайтів потрапляє лише раз.
+#  Назви категорій мають збігатися з картою в mu-plugin site-feed-cats.php
+# =====================================================================
+
+feed:
+  title: "Версаль - стрічка новин"
+  link: "https://versal.media/"
+  description: "Зведена стрічка новин Києва, України та світу"
+  language: "uk"
+  timezone: "Europe/Kyiv"
+  ttl: 10
+  output: "news_feed.xml"
+  self_url: "https://lubacky2003.github.io/versal-feed/news_feed.xml"
+  max_items: 400
+  max_age_hours: 36
+  run_budget_sec: 480
+  dedup:
+    enabled: true
+    window_hours: 36
+    title_threshold: 0.6
+    text_threshold: 0.3
+    entity_title_threshold: 0.25
+
+defaults:
+  enabled: true
+  type: rss
+  max_items: 20
+  full_text: true
+  content_selector: ""
+  # --- що вирізати зі статті (діє на всі джерела) ---
+  remove_selectors: ["[class*='related']", "[class*='share']", "[class*='promo']", "[class*='subscribe']",
+                     "[class*='author']", "[class*='tags']", "[class*='comment']", "[class*='banner']",
+                     "[class*='advert']", "[id*='taboola']", "[class*='outbrain']", "[class*='newsletter']",
+                     ".adsbygoogle", "ins", "figure.ad"]
+  # все, що йде ПІСЛЯ такого заголовка/рядка, відрізається (блоки схожих новин унизу)
+  cut_after:
+    - "Читайте також"
+    - "Читайте більше"
+    - "Читайте ще"
+    - "Дивіться також"
+    - "Схожі новини"
+    - "Схожі статті"
+    - "Інші новини"
+    - "Більше новин"
+    - "Новини за темою"
+    - "Популярне"
+    - "Найпопулярніше"
+    - "Останні новини"
+    - "Теги"
+    - "Теґи"
+    - "Читайте также"
+    - "Похожие новости"
+    - "Related"
+    - "Related Articles"
+    - "Related News"
+    - "Read more"
+    - "Read More"
+    - "More on this story"
+    - "Next Up"
+    - "You may also like"
+    - "Most read"
+    - "Most Popular"
+    - "Recommended"
+    - "Leggi anche"
+    - "Potrebbe interessarti"
+    - "Lee también"
+    - "Te puede interesar"
+    - "Más noticias"
+    - "Mehr zum Thema"
+    - "Auch interessant"
+    - "Das könnte Sie auch interessieren"
+    - "À lire aussi"
+    - "Lire aussi"
+    - "Sur le même sujet"
+  # абзаци з цими фразами видаляються
+  strip_phrases:
+    - "Telegram"
+    - "Телеграм"
+    - "WhatsApp"
+    - "Viber"
+    - "Підписуйтесь"
+    - "Підписуйтеся"
+    - "Читайте нас"
+    - "Приєднуйтесь"
+    - "Слідкуйте за"
+    - "Follow us"
+    - "Sign up"
+    - "newsletter"
+    - "Subscribe"
+    - "Download the app"
+    - "Getty Images"
+    - "Фото:"
+    - "Фото -"
+    - "Джерело фото"
+    - "Iscriviti"
+    - "Suscríbete"
+    - "Abonnez-vous"
+    - "Newsletter"
+    - "Запрошуємо приєдн"
+    - "Позначки:"
+    - "Позначка:"
+    - "Читайте більше новин"
+    - "Дивіться також інші матеріали"
+    - "Нагадаємо, раніше наш ресурс"
+    - "Для детальнішого ознайомлення з темою"
+    - "УСІ ВИПУСКИ НОВИН"
+    - "Автор матеріалу"
+    - "Читай також"
+    - "Фото ілюстративне"
+  strip_regex: []
+  remove_link_blocks: true      # абзаци/списки лише з посилань (блоки "читайте також" усередині тексту)
+  remove_captions: true         # підписи до фото, автори фото
+  unwrap_internal_links: true   # посилання на інші статті сайту-джерела -> звичайний текст
+  # картинки, які не потрапляють у фід (логотипи, аватари, іконки, шаблони)
+  exclude_image_patterns: ["logo", "avatar", "profile", "author", "icon", "sprite", "placeholder",
+                           "pixel", "banner", "widget", "template", "_gsc_", "\\.svg", "\\.gif", "1x1", "emoji", "store/"]
+  junk_class_patterns: []       # додаткові regex для класів службових блоків
+  # фрагменти тексту, що вирізаються (згадки сайту-джерела). Для кожного джерела можна додати свої.
+  remove_text_regex:
+    - "[,(-–—]?\\s*(повідомляє|пише|передає|інформує|за даними|з посиланням на)\\s+(видання|сайт|портал|кореспондент)\\s*[^.,;)]*[)]?"
+  include_keywords: []
+  exclude_keywords: []
+  exclude_url_patterns: ["ukr\\.net/", "news\\.google\\.", "/goroskop", "/horoscope", "/astrology/", "/video/", "/video-", "/videos/", "/photo/", "betting", "/paris-sportifs/", "/live/", "/live-blog/", "/liveblog/", "/online/", "/podcast", "/gallery/"]
+  min_text_length: 300
+  categories: []
+  links_nofollow: true
+  remove_links: false
+  timeout: 20
+  delay: 0.5
+
+
+rules:
+  regions_v: &regions_v
+    - category: ["Регіони", "Київ"]
+      keywords: ["у Києві", "в Києві", "Київщин", "києвлян", "КМДА", "Кличко", "столичн"]
+    - category: ["Регіони", "Дніпро"]
+      keywords: ["у Дніпрі", "в Дніпрі", "Дніпропетровщин", "Філатов"]
+    - category: ["Регіони", "Одеса"]
+      keywords: ["в Одесі", "у Одесі", "Одещин", "одесит"]
+    - category: ["Регіони", "Львів"]
+      keywords: ["у Львові", "в Львові", "Львівщин", "львів'ян", "львівʼян", "Садовий"]
+    - category: ["Регіони", "Вінниця"]
+      keywords: ["у Вінниці", "в Вінниці", "Вінниччин", "вінничан"]
+
+# --- спільні налаштування Обозревателя (перенесено з кампаній NAP) ---
+oboz: &oboz
+  type: html
+  content_selector: ".newsFull_text"
+  remove_selectors: ["[class*=recommendations]", ".videoOfDay", ".newsFull_footer", ".newsFull_relatedTopics",
+                     "[class*=newsFull_subscribe]", ".newsShare", ".newsReactions", ".newsMeta", ".printButton",
+                     "figcaption", "aside"]
+  strip_phrases: ["Раніше OBOZ", "Раніше ми писали", "OBOZ.UA", "Тільки перевірена інформація", "Джерело:"]
+  exclude_url_patterns: ["-video-", "-onlayn-", "-online-"]
+  max_items: 15
+
+# --- спільні налаштування біатлонних сайтів (перенесено з кампаній NAP) ---
+bia: &bia
+  type: html
+  categories: ["Біатлон"]
+  remove_selectors: [".sharedaddy", ".jp-relatedposts", ".related-posts", "[class*=related]", "[class*=share]",
+                     "[class*=newsletter]", ".post-tags", ".tags", "figcaption", "aside", "iframe", "script"]
+  max_items: 8
+
+sources:
+
+  # ============== ОБОЗРЕВАТЕЛЬ (перенесено, 4 кампанії) ==============
+  - <<: *oboz
+    id: oboz_ukraine
+    name: "Обозреватель Україна"
+    url: "https://www.obozrevatel.com/ukr/location/ukraina/"
+    list: { link_regex: "(?i)ukr/section-(war|politics-news|economics|ekonomika-glavnaya|society|novosti-obschestvo|regions)[^/]*/([^/]+/)?news-[a-z0-9-]+\\.html$" }
+    max_items: 25
+    multi_category: true
+    category_rules:
+      - { category: "Політика", url: ["section-politics-news/"] }
+      - { category: "Економіка", url: ["section-(economics|ekonomika-glavnaya)"] }
+      - { category: "Регіони", url: ["section-regions"] }
+      - { category: "Україна", url: ["section-(war|society|novosti-obschestvo)"] }
+      - *regions_v
+
+  - <<: *oboz
+    id: oboz_show
+    name: "Обозреватель Шоу-бізнес"
+    url: "https://www.obozrevatel.com/ukr/shou-oboz/"
+    list: { link_regex: "(?i)ukr/section-(shou-oboz|show)[^/]*/([^/]+/)?news-[a-z0-9-]+\\.html$" }
+    categories: ["Шоу-бізнес"]
+
+  - <<: *oboz
+    id: oboz_economy
+    name: "Обозреватель Економіка"
+    url: "https://www.obozrevatel.com/ukr/ekonomika-glavnaya/"
+    list: { link_regex: "(?i)ukr/section-ekonomika-glavnaya/([^/]+/)?news-[a-z0-9-]+\\.html$" }
+    categories: ["Економіка"]
+
+  - <<: *oboz
+    id: oboz_sport
+    name: "Обозреватель Спорт"
+    url: "https://news.obozrevatel.com/ukr/sport/"
+    list: { link_regex: "(?i)ukr/section-sport[^/]*/([^/]+/)?news-[a-z0-9-]+\\.html$" }
+    categories: ["Спорт"]
+    category_rules:
+      - { category: "Біатлон", keywords: ["біатлон", "IBU"] }
+
+  # ============== БІАТЛОН (перенесено, 9 кампаній; зарубіжні NAP перекладає) ==============
+  - <<: *bia
+    id: bia_ua
+    name: "biathlon.com.ua - збірна України"
+    url: "https://www.biathlon.com.ua/news.php"
+    list: { link_regex: "biathlon\\.com\\.ua/comments/[0-9]+-" }
+    content_selector: "span.news_text"
+    remove_selectors: [".comment_body"]
+    strip_phrases: ["biathlon.com.ua", "Джерело:"]
+
+  - <<: *bia
+    id: bia_ukrinform
+    name: "Укрінформ - біатлон"
+    url: "https://www.ukrinform.ua/tag-biatlon"
+    list: { link_regex: "ukrinform\\.ua/rubric-[a-z-]+/[0-9]+-" }
+    include_keywords: ["біатлон", "параліатлон", "IBU", "ФБУ"]
+    strip_phrases: ["Укрінформ у", "Джерело:"]
+    remove_text_regex: ["[,(-–—]?\\s*(повідомляє|пише|передає|інформує)\\s+(кореспондент\\s+)?Укрінформ[у]?[)]?"]
+
+  - <<: *bia
+    id: bia_neveitalia
+    name: "NeveItalia (IT)"
+    url: "https://www.neveitalia.it/sport/biathlon/"
+    list: { link_regex: "(?i)neveitalia\\.it/sport/biathlon/(?:[a-z0-9-]+/)*news/[a-z0-9-]+" }
+    strip_phrases: ["NeveItalia", "Foto:"]
+
+  - <<: *bia
+    id: bia_nordicmag
+    name: "Nordic Magazine (EN)"
+    urls: ["https://www.nordicmag.info/en/", "https://www.nordicmag.info/en/category/biathlon/"]
+    list: { link_regex: "(?i)nordicmag\\.info/en/biathlon-[a-z0-9-]+-[0-9]{4}/" }
+    strip_phrases: ["Nordic Magazine", "Nordic Mag", "Nordicmag", "Biathlon Magazine", "Photo:", "Photo :"]
+
+  - <<: *bia
+    id: bia_oasport
+    name: "OA Sport (IT)"
+    url: "https://www.oasport.it/category/biathlon/"
+    list: { link_regex: "(?i)oasport\\.it/20[0-9]{2}/[0-9]{2}/[a-z0-9-]*biathlon[a-z0-9-]*/" }
+    strip_phrases: ["OA Sport", "CLICCA QUI", "DIRETTA LIVE", "LEGGI OA SPORT", "ABBONATI", "Foto:", "Seguici su"]
+
+  - <<: *bia
+    id: bia_fondoitalia
+    name: "FondoItalia (IT)"
+    url: "https://www.fondoitalia.it/category/biathlon/"
+    list: { link_regex: "(?i)fondoitalia\\.it/20[0-9]{2}/[0-9]{2}/[0-9]{2}/[a-z0-9-]*biathlon[a-z0-9-]*/" }
+    strip_phrases: ["Fondo Italia", "FondoItalia", "Foto:"]
+
+  - <<: *bia
+    id: bia_svt
+    name: "SVT (SE)"
+    url: "https://www.svt.se/sport/skidskytte/"
+    list: { link_regex: "(?i)svt\\.se/sport/skidskytte/[a-z0-9]+(?:-[a-z0-9]+){2,}" }
+    strip_phrases: ["SVT Sport", "Vinterstudion", "Så arbetar vi", "Foto:", "Läs mer", "Läs också"]
+
+  - <<: *bia
+    id: bia_sportowefakty
+    name: "SportoweFakty (PL)"
+    url: "https://sportowefakty.wp.pl/biathlon"
+    list: { link_regex: "(?i)sportowefakty\\.wp\\.pl/biathlon/[0-9]+/[a-z0-9-]+" }
+    strip_phrases: ["WP SportoweFakty", "Czytaj także", "Zobacz także", "ZOBACZ WIDEO", "Czytaj więcej"]
+
+  - <<: *bia
+    id: bia_xcski
+    name: "xc-ski.de (DE)"
+    urls: ["https://www.xc-ski.de/aktuelles/news/", "https://www.xc-ski.de/events/biathlon-weltcup/biathlon-weltcup-news/"]
+    list: { link_regex: "(?i)xc-ski\\.de/events/biathlon-[a-z-]+/[a-z0-9-]+/[a-z0-9-]+/" }
+    strip_phrases: ["xc-ski.de", "Foto:", "Werbung", "Anzeige"]
+
+  - <<: *bia
+    id: bia_dagbladet
+    name: "Dagbladet (NO) - paywall, вимкнено"
+    enabled: false
+    url: "https://www.dagbladet.no/emne/skiskyting"
+    list: { link_regex: "(?i)dagbladet\\.no/sport/[a-z0-9-]+/[0-9]{8}" }
+    include_keywords: ["skiskyt", "IBU"]
+
+  # ============== КУЛЬТУРА ==============
+  - id: ukrinform_culture
+    name: "Укрінформ Культура"
+    type: html
+    url: "https://www.ukrinform.ua/rubric-culture"
+    list: { link_regex: "/rubric-culture/\\d+-[^/]+\\.html$" }
+    categories: ["Культура"]
+    max_items: 10
+    strip_phrases: ["Укрінформ у"]
+    remove_text_regex: ["[,(-–—]?\\s*(повідомляє|пише|передає|інформує)\\s+(кореспондент\\s+)?Укрінформ[у]?[)]?"]
+
+  # ============== СВІТ ==============
+  - id: guardian_world
+    name: "The Guardian World (EN)"
+    url: "https://www.theguardian.com/world/rss"
+    categories: ["Світ"]
+    max_items: 10
+    exclude_url_patterns: ["/live/", "/gallery/", "/video/", "/audio/"]
+
+  - id: dw_ukr
+    name: "DW українською"
+    url: "https://rss.dw.com/xml/rss-ukr-all"
+    categories: ["Світ"]
+    max_items: 10
+
+  # ============== IT / WORDPRESS ==============
+  - id: ain_ua
+    name: "AIN.UA"
+    url: "https://ain.ua/feed/"
+    categories: ["IT"]
+    max_items: 10
+
+  - id: wptavern
+    name: "WP Tavern (EN)"
+    url: "https://wptavern.com/feed"
+    categories: ["IT", "Wordpress"]
+    max_items: 5
+
+  - id: wordpress_news
+    name: "WordPress.org News (EN)"
+    url: "https://wordpress.org/news/feed/"
+    categories: ["IT", "Wordpress"]
+    max_items: 5
