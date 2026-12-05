@@ -1,0 +1,26 @@
+{
+ "time": "2026-12-05T17:50:39.279876+02:00",
+ "added": {
+  "oboz_ukraine": 0,
+  "oboz_show": 0,
+  "oboz_economy": 0,
+  "oboz_sport": 0,
+  "bia_ua": 0,
+  "bia_ukrinform": 0,
+  "bia_neveitalia": 0,
+  "bia_nordicmag": 0,
+  "bia_oasport": 0,
+  "bia_fondoitalia": 0,
+  "bia_svt": 0,
+  "bia_sportowefakty": 0,
+  "bia_xcski": 0,
+  "ukrinform_culture": 0,
+  "guardian_world": "error: 403 Client Error: Forbidden for url: https://www.theguardian.com/world/rss",
+  "dw_ukr": 0,
+  "ain_ua": 0,
+  "wptavern": 0,
+  "wordpress_news": 0
+ },
+ "duplicates": 0,
+ "total": 81
+}
