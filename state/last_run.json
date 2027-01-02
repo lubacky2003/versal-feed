@@ -1,0 +1,26 @@
+{
+ "time": "2027-01-02T11:32:07.036281+02:00",
+ "added": {
+  "oboz_ukraine": 11,
+  "oboz_show": 1,
+  "oboz_economy": 0,
+  "oboz_sport": 1,
+  "bia_ua": 0,
+  "bia_ukrinform": 0,
+  "bia_neveitalia": "error: HTTPSConnectionPool(host='www.neveitalia.it', port=443): Max retries exceeded with url: /sport/biathlon/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.neveitalia.it', port=443) at 0x7f6f14d77ef0>, 'Connection to www.neveitalia.it timed out. (connect timeout=10)'))",
+  "bia_nordicmag": 2,
+  "bia_oasport": 2,
+  "bia_fondoitalia": 3,
+  "bia_svt": 1,
+  "bia_sportowefakty": 1,
+  "bia_xcski": 0,
+  "ukrinform_culture": 1,
+  "guardian_world": "error: 403 Client Error: Forbidden for url: https://www.theguardian.com/world/rss",
+  "dw_ukr": 4,
+  "ain_ua": 0,
+  "wptavern": 0,
+  "wordpress_news": 0
+ },
+ "duplicates": 3,
+ "total": 164
+}
